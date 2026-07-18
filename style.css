@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Latar belakang gradasi estetik */
+    background: linear-gradient(135deg, #d946ef, #4f46e5); 
+    overflow: hidden;
+}
+
+.album-container {
+    perspective: 2000px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* UKURAN ALBUM & FIX POSISI KETENGAH */
+.book {
+    position: relative;
+    width: 380px;
+    height: 500px;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+    /* Menggeser setengah ukuran buku ke kanan agar posisi pas di tengah saat terbuka */
+    transform: translateX(190px); 
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.25, 1, 0.25, 1);
+    cursor: pointer;
+}
+
+.front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.front {
+    border-radius: 0 8px 8px 0;
+}
+
+.back {
+    transform: rotateY(180deg);
+    border-radius: 8px 0 0 8px;
+}
+
+/* Bagian Judul Cover */
+.cover h1, .cover-back h1 {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.cover p, .cover-back p {
+    font-size: 14px;
+    color: #a3a3a3;
+}
+
+/* Menjaga Gambar/Foto agar Patuh Ukuran Album */
+.photo-page img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 3px solid #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Halaman Teks Kata-kata */
+.lyric-page {
+    padding: 40px;
+    background-color: #141414;
+}
+
+.lyric-text {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: center;
+    line-height: 1.4;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+/* Efek Membalik Halaman */
+.page.flipped {
+    transform: rotateY(-180deg);
+}
